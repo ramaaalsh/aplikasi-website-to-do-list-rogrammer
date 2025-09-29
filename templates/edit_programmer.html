@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Programmer</h2>
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Nama</label>
+        <input name="nama" class="form-control" value="{{ programmer.nama }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">NIM</label>
+        <input name="nim" class="form-control" value="{{ programmer.nim }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Divisi</label>
+        <input name="divisi" class="form-control" value="{{ programmer.divisi }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Kontak</label>
+        <input name="kontak" class="form-control" value="{{ programmer.kontak }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select">
+            <option {% if programmer.status=="Aktif" %}selected{% endif %}>Aktif</option>
+            <option {% if programmer.status=="Tidak Aktif" %}selected{% endif %}>Tidak Aktif</option>
+        </select>
+    </div>
+    {% if programmer.id != session.get('user_id') %}
+    <div class="mb-3">
+        <label class="form-label">Role</label>
+        <select name="role" class="form-select">
+            <option {% if programmer.role=="admin" %}selected{% endif %}>admin</option>
+            <option {% if programmer.role=="user" %}selected{% endif %}>user</option>
+        </select>
+    </div>
+    {% endif %}
+    <button class="btn btn-warning">Update</button>
+</form>
+{% endblock %}

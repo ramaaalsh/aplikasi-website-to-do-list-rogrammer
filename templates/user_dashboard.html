@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <title>PTA Programmer - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Modern Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Modern Buttons - FIXED: Uniform sizing */
+        .btn-modern {
+            border-radius: 25px;
+            font-weight: 600;
+            padding: 12px 25px; /* Consistent padding for all buttons */
+            transition: all 0.3s ease;
+            border: none;
+            min-width: 140px; /* Minimum width for consistency */
+            text-align: center;
+            font-size: 14px; /* Consistent font size */
+        }
+
+        .btn-logout {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-logout:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+            color: white;
+        }
+
+        .btn-edit {
+            background-color: #ffc107;
+            color: #212529;
+        }
+
+        .btn-edit:hover {
+            background-color: #e0a800;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+            color: #212529;
+        }
+
+        .btn-standby-off {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-standby-off:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+            color: white;
+        }
+
+        .btn-standby-on {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-standby-on:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .welcome-section h1 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .welcome-section p {
+            font-size: 18px;
+            color: #666;
+            margin: 0;
+        }
+
+        /* FIXED: Action buttons layout */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-end;
+            min-width: 160px; /* Ensure consistent width */
+        }
+
+        .action-buttons .btn-modern {
+            width: 100%; /* Make buttons fill container width */
+        }
+
+        /* Tasks Section */
+        .tasks-section h2 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        /* Modern Table */
+        .modern-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: none;
+        }
+
+        .modern-table thead th {
+            background-color: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+            padding: 20px;
+            border: none;
+            font-size: 16px;
+        }
+
+        .modern-table tbody td {
+            padding: 20px;
+            border: none;
+            border-bottom: 1px solid #eee;
+            font-size: 15px;
+            color: #555;
+            vertical-align: middle; /* FIXED: Better alignment */
+        }
+
+        .modern-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .modern-table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+            font-size: 16px;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-belum {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-selesai {
+            background-color: #d1edff;
+            color: #0c5460;
+        }
+
+        /* FIXED: Action Buttons in table */
+        .btn-action {
+            border-radius: 20px;
+            font-weight: 500;
+            padding: 8px 16px;
+            font-size: 14px;
+            border: none;
+            min-width: 100px; /* Consistent minimum width */
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+            color: white;
+        }
+
+        .btn-info {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background-color: #138496;
+            color: white;
+        }
+
+        /* FIXED: File Upload Styling */
+        .file-upload-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .file-input {
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            padding: 8px 12px;
+            font-size: 12px;
+            flex: 1;
+            min-width: 120px; /* Ensure minimum width */
+        }
+
+        .file-input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: stretch;
+            }
+
+            .action-buttons {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                min-width: auto;
+            }
+
+            .action-buttons .btn-modern {
+                width: auto;
+                flex: 1;
+                margin: 0 5px;
+            }
+
+            .welcome-section h1 {
+                font-size: 28px;
+            }
+
+            .modern-table thead th,
+            .modern-table tbody td {
+                padding: 15px 10px;
+                font-size: 14px;
+            }
+
+            .file-upload-container {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .file-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Modern Navbar -->
+    <nav class="navbar">
+        <div class="container-fluid">
+            <span class="navbar-brand">PTA PROGRAMMER</span>
+            <div class="d-flex">
+                <a class="btn btn-modern btn-logout" href="{{ url_for('logout') }}">Log Out</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <div class="welcome-section">
+                <h1>Dashboard Programmer</h1>
+                <p>halo, <strong>{{ user.nama if user else 'nama' }}!</strong></p>
+            </div>
+            <div class="action-buttons">
+                <a class="btn btn-modern btn-edit" href="{{ url_for('edit_profile') if user else '#' }}">Edit Biodata</a>
+                
+                <!-- Standby Button -->
+                {% if standby_status and standby_status.status_standby == 'Aktif' %}
+                    <form action="{{ url_for('user_toggle_standby') if user else '#' }}" method="POST" style="display:inline; width: 100%;">
+                        <button type="submit" class="btn btn-modern btn-standby-on">Stand By: On</button>
+                    </form>
+                {% elif standby_status and standby_status.status_standby == 'Sedang Mengerjakan' %}
+                    <button class="btn btn-modern btn-standby-off" disabled>Stand By: Working</button>
+                {% else %}
+                    <form action="{{ url_for('user_toggle_standby') if user else '#' }}" method="POST" style="display:inline; width: 100%;">
+                        <button type="submit" class="btn btn-modern btn-standby-off">Stand By: Off</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Tasks Section -->
+        <div class="tasks-section">
+            <h2>Tugas Saya</h2>
+            <table class="table modern-table">
+                <thead>
+                    <tr>
+                        <th style="width: 40%;">Deskripsi</th>
+                        <th style="width: 15%;">Deadline</th>
+                        <th style="width: 15%;">Status</th>
+                        <th style="width: 30%;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if tasks %}
+                        {% for t in tasks %}
+                        <tr>
+                            <td>{{ t.deskripsi }}</td>
+                            <td>{{ t.deadline }}</td>
+                            <td>
+                                {% if t.status == 'Belum Selesai' %}
+                                    <span class="status-badge status-belum">Belum Selesai</span>
+                                {% elif t.status == 'Selesai' %}
+                                    <span class="status-badge status-selesai">Selesai</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if t.status == 'Belum Selesai' %}
+                                <form action="{{ url_for('mark_task_as_done', task_id=t.id) if user else '#' }}" method="POST" enctype="multipart/form-data">
+                                    <div class="file-upload-container">
+                                        <input type="file" name="bukti" class="file-input" required>
+                                        <button type="submit" class="btn btn-action btn-success">Kirim Bukti</button>
+                                    </div>
+                                </form>
+                                {% elif t.status == 'Selesai' %}
+                                <button class="btn btn-action btn-info" disabled>Terkirim</button>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="empty-state">Tidak ada tugas.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

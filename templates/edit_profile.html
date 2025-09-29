@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Biodata</h2>
+<form id="profileForm" method="post">
+    <div class="mb-3">
+        <label class="form-label">Nama</label>
+        <input type="text" name="nama" class="form-control" value="{{ user.nama }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Kontak</label>
+        <input type="text" name="kontak" class="form-control" value="{{ user.kontak }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Password Baru</label>
+        <input type="password" name="new_password" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Konfirmasi Password Baru</label>
+        <input type="password" name="confirm_password" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-success">Simpan</button>
+</form>
+
+<script>
+document.getElementById('profileForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    var form = this;
+    fetch(form.action, {
+        method: form.method,
+        body: new FormData(form),
+        headers: {
+            'Accept': 'application/json'
+        }
+    }).then(function(response) {
+        return response.json();
+    }).then(function(data) {
+        if (data.success) {
+            Swal.fire({
+                title: 'Berhasil!',
+                text: 'Kata Sandi Berhasil Di ubah',
+                icon: 'success',
+                confirmButtonText: 'OK'
+            }).then((result) => {
+                window.location.href = '/user';
+            });
+        } else {
+            Swal.fire({
+                title: 'Gagal',
+                text: data.error,
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
+        }
+    });
+});
+</script>
+{% endblock %}

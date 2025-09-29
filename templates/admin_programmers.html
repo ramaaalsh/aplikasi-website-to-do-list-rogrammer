@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Kelola Programmer</h1>
+    <div class="d-flex gap-3">
+        <a class="btn btn-modern btn-primary" href="{{ url_for('add_programmer') }}">Tambah Programmer</a>
+        <a class="btn btn-modern btn-secondary" href="{{ url_for('export_programmers') }}">Export CSV</a>
+    </div>
+</div>
+
+<div class="content-card">
+    <!-- Search Bar -->
+    <div class="search-container">
+        <form method="get">
+            <input type="text" name="search" class="search-input" 
+                   placeholder="Cari nama, NIM, atau divisi..." value="{{ search }}">
+        </form>
+    </div>
+
+    <!-- Modern Table -->
+    <table class="table modern-table">
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>NIM</th>
+                <th>Divisi</th>
+                <th>Kontak</th>
+                <th>Status</th>
+                <th>Role</th>
+                <th style="width: 320px;">Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in programmers %}
+            <tr>
+                <td><strong>{{ p.nama }}</strong></td>
+                <td>{{ p.nim }}</td>
+                <td>{{ p.divisi }}</td>
+                <td>{{ p.kontak }}</td>
+                <td>
+                    <span class="status-badge {% if p.status=='Aktif' %}status-aktif{% else %}status-tidak-aktif{% endif %}">
+                        {{ p.status }}
+                    </span>
+                </td>
+                <td>
+                    <span class="badge bg-primary">{{ p.role }}</span>
+                </td>
+                <td>
+                    <div class="action-buttons-container">
+                        <a href="{{ url_for('edit_programmer', id=p.id) }}" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="{{ url_for('reset_password', id=p.id) }}" class="btn btn-sm btn-info">Reset Password</a>
+                        {% if p.id != session.get('user_id') %}
+                        <form action="{{ url_for('delete_programmer', id=p.id) }}" method="POST">
+                            <button type="submit" class="btn btn-sm btn-danger" 
+                                    onclick="return confirm('Yakin ingin menghapus programmer ini beserta semua tugasnya?')">
+                                Hapus
+                            </button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" class="empty-state">Tidak ada programmer ditemukan.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
